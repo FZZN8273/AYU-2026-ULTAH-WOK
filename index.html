@@ -28,7 +28,6 @@
       --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
       --dur-exit: 160ms;
       --dur-ui: 220ms;
-      --dur-shared: 250ms;
     }
 
     *, *::before, *::after {
@@ -185,7 +184,7 @@
     }
 
     /* ==========================================================================
-       4. TAHAP 2: TELEPON WHATSAPP KUNTILANAK (TERKUNCI 5 DETIK + R1.JPG)
+       4. TAHAP 2: TELEPON WHATSAPP KUNTILANAK (5 DETIK + R1.JPG)
        ========================================================================== */
     .call-stage {
       position: fixed;
@@ -347,7 +346,7 @@
     }
 
     /* ==========================================================================
-       5. TAHAP 3: JUMPSCARE KILAT (JUMPSCARE.JPG + SUARA SERAM SISTEM HTML)
+       5. TAHAP 3: JUMPSCARE.JPG + SUARA TELEPON.MP3 (SUARA TERSERAM TAHUN INI)
        ========================================================================== */
     .jumpscare-stage {
       position: fixed;
@@ -369,19 +368,251 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      animation: horror-shake 90ms linear infinite;
+      animation: horror-shake 85ms linear infinite;
     }
 
     @keyframes horror-shake {
-      0% { transform: scale(1.12) translate(-8px, 6px) rotate(-1.5deg); }
-      25% { transform: scale(1.16) translate(9px, -7px) rotate(1.5deg); }
-      50% { transform: scale(1.14) translate(-6px, -8px) rotate(-1deg); }
-      75% { transform: scale(1.18) translate(7px, 6px) rotate(2deg); }
+      0% { transform: scale(1.12) translate(-9px, 7px) rotate(-1.6deg); }
+      25% { transform: scale(1.17) translate(10px, -8px) rotate(1.6deg); }
+      50% { transform: scale(1.14) translate(-7px, -9px) rotate(-1.2deg); }
+      75% { transform: scale(1.19) translate(8px, 7px) rotate(2deg); }
       100% { transform: scale(1.12) translate(0, 0) rotate(0deg); }
     }
 
     /* ==========================================================================
-       6. TAHAP 4: DUNIA CERAH PASTEL SCRAPBOOK & SISTEM NEXT -> NEXT
+       6. TAHAP 3.5: PRANK.JPG + PECAHIN MINIMAL 16 BALON TERBANG (🎈)
+       ========================================================================== */
+    .balloon-prank-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1rem 1.75rem;
+      overflow: hidden;
+      background: oklch(0.14 0.02 260);
+      user-select: none;
+      transition: opacity 220ms ease-out, transform 220ms var(--ease-out-expo);
+    }
+
+    .balloon-prank-stage.is-exiting {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+
+    /* Latar blur dari prank.jpg agar tetap penuh tanpa memotong wajah/objek */
+    .prank-bg-blur {
+      position: absolute;
+      inset: -20px;
+      width: calc(100% + 40px);
+      height: calc(100% + 40px);
+      object-fit: cover;
+      filter: blur(18px) brightness(0.65) saturate(1.2);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Foto utama prank.jpg yang tajam dan muat utuh di tengah layar */
+    .prank-main-photo-wrap {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: min(440px, 88vw);
+      max-height: 54dvh;
+      background: #fff;
+      padding: 8px;
+      border: 3px solid var(--ink-dark);
+      border-radius: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+      animation: prank-card-float 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes prank-card-float {
+      from { transform: rotate(-1.5deg) translateY(0px); }
+      to { transform: rotate(1.5deg) translateY(-6px); }
+    }
+
+    .prank-main-photo-wrap img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: calc(54dvh - 22px);
+      object-fit: contain;
+      border-radius: 13px;
+      display: block;
+    }
+
+    .balloon-hud-bar {
+      position: relative;
+      z-index: 10;
+      background: var(--paper-white);
+      border: 3px solid var(--ink-dark);
+      box-shadow: 6px 6px 0 var(--meme-pink);
+      border-radius: 20px;
+      padding: 0.75rem 1.25rem;
+      text-align: center;
+      max-width: 440px;
+      width: 100%;
+    }
+
+    .balloon-hud-title {
+      font-weight: 900;
+      font-size: clamp(0.95rem, 2.8vw, 1.12rem);
+      color: var(--ink-dark);
+    }
+
+    .balloon-counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.4rem;
+      background: var(--pastel-butter);
+      border: 2px solid var(--ink-dark);
+      border-radius: 999px;
+      padding: 0.25rem 0.95rem;
+      font-weight: 900;
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      transition: transform 180ms var(--spring-bounce), background-color 180ms ease-out;
+    }
+
+    .balloon-counter-pill.is-pulsing {
+      transform: scale(1.16);
+      background: var(--meme-lime);
+    }
+
+    .balloon-counter-pill.is-complete {
+      background: var(--wa-green);
+      color: #fff;
+    }
+
+    .balloon-arena {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .flying-balloon {
+      position: absolute;
+      bottom: -95px;
+      left: var(--x, 50%);
+      font-size: clamp(3rem, 8vw, 4.1rem);
+      line-height: 1;
+      cursor: pointer;
+      pointer-events: auto;
+      background: none;
+      border: none;
+      padding: 8px;
+      filter: hue-rotate(var(--hue, 0deg)) drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35));
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      animation:
+        balloon-rise var(--rise-dur, 6.2s) linear forwards,
+        balloon-sway var(--sway-dur, 2.2s) ease-in-out infinite alternate;
+      transition: transform 110ms var(--spring-bounce), opacity 110ms ease-out;
+    }
+
+    .flying-balloon:hover {
+      transform: scale(1.14);
+    }
+
+    .flying-balloon.is-popped {
+      pointer-events: none;
+      transform: scale(1.65) !important;
+      opacity: 0 !important;
+    }
+
+    @keyframes balloon-rise {
+      0% { bottom: -95px; }
+      100% { bottom: 112dvh; }
+    }
+
+    @keyframes balloon-sway {
+      from { margin-left: -22px; transform: rotate(-7deg); }
+      to { margin-left: 22px; transform: rotate(7deg); }
+    }
+
+    /* Efek Pecahan Balon & Teks DOR! 💥 */
+    .pop-burst-text {
+      position: fixed;
+      z-index: 15;
+      pointer-events: none;
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: var(--ink-dark);
+      background: var(--meme-yellow);
+      border: 2px solid var(--ink-dark);
+      padding: 0.15rem 0.55rem;
+      border-radius: 10px;
+      transform: translate(-50%, -50%) scale(0.5);
+      animation: pop-label-fly 420ms var(--ease-out-expo) forwards;
+    }
+
+    @keyframes pop-label-fly {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
+      40% { opacity: 1; transform: translate(-50%, -95%) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -140%) scale(0.95); }
+    }
+
+    .pop-shard {
+      position: fixed;
+      z-index: 14;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: var(--shard-color, var(--meme-pink));
+      border: 1.5px solid var(--ink-dark);
+      animation: shard-explode 400ms var(--ease-out-expo) forwards;
+    }
+
+    @keyframes shard-explode {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.1); }
+    }
+
+    .balloon-bottom-action {
+      position: relative;
+      z-index: 10;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-unlock-ultah {
+      background: var(--meme-lime);
+      color: var(--ink-dark);
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 0.9rem 1.85rem;
+      border: 3px solid var(--ink-dark);
+      border-radius: 999px;
+      box-shadow: 5px 5px 0 var(--ink-dark);
+      cursor: pointer;
+      animation: unlock-pop 280ms var(--spring-bounce) forwards;
+      transition: transform 200ms var(--spring-bounce), background-color 180ms ease-out;
+    }
+
+    .btn-unlock-ultah:hover {
+      background: var(--meme-yellow);
+      transform: scale(1.06);
+    }
+
+    @keyframes unlock-pop {
+      from { opacity: 0; transform: scale(0.6) translateY(14px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* ==========================================================================
+       7. TAHAP 4: DUNIA CERAH PASTEL SCRAPBOOK & SISTEM NEXT -> NEXT (5 SLIDE)
        ========================================================================== */
     .happy-stage {
       position: relative;
@@ -534,9 +765,7 @@
       margin-top: 0.55rem;
     }
 
-    /* ==========================================================================
-       7. SLIDE 2: FIRST MEET RUSCOM & GALERI FOTO DINDING (PENGALAMAN 1–3)
-       ========================================================================== */
+    /* SLIDE 2: FIRST MEET RUSCOM & GALERI FOTO DINDING (PENGALAMAN 1–3) */
     .wall-gallery-board {
       background: linear-gradient(135deg, var(--pastel-cream) 0%, var(--pastel-pink) 50%, var(--pastel-blue) 100%);
       border: 3px solid var(--ink-dark);
@@ -661,9 +890,69 @@
       color: var(--ink-muted);
     }
 
-    /* ==========================================================================
-       8. SLIDE 3: BIODATA, TUKERAN BUKU & PESAN TERAKHIR -> DOCUMENT.JS
-       ========================================================================== */
+    /* SLIDE 3: POSTER STIKER VERTIKAL (STICKER-IBUKU.JPG) — MUAT 100% UTUH */
+    .sticker-poster-board {
+      background: linear-gradient(135deg, var(--pastel-cream) 0%, var(--pastel-butter) 50%, var(--pastel-blue) 100%);
+      border: 3px solid var(--ink-dark);
+      box-shadow: 10px 10px 0 var(--ink-dark);
+      border-radius: 26px;
+      padding: 1.5rem 1rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .poster-fit-frame {
+      position: relative;
+      background: #fff;
+      padding: 10px;
+      border: 3px solid var(--ink-dark);
+      border-radius: 18px;
+      box-shadow: 0 14px 32px oklch(0.2 0.03 260 / 0.22);
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      max-width: 100%;
+      cursor: zoom-in;
+      transition: transform 240ms var(--spring-bounce);
+    }
+
+    .poster-fit-frame:hover {
+      transform: scale(1.015);
+    }
+
+    .poster-fit-img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 76dvh;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .poster-fit-frame.is-zoomed {
+      cursor: zoom-out;
+    }
+
+    .poster-fit-frame.is-zoomed .poster-fit-img {
+      max-height: none;
+      width: min(540px, 92vw);
+    }
+
+    .poster-zoom-hint {
+      margin-top: 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      background: var(--paper-white);
+      border: 2px solid var(--ink-dark);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    /* SLIDE 4: BIODATA, TUKERAN BUKU & PESAN TERAKHIR -> DOCUMENT.JS */
     .doc-integration-board {
       background: var(--paper-white);
       border: 3px solid var(--ink-dark);
@@ -803,7 +1092,7 @@
     }
 
     .docjs-preview-drawer.is-open {
-      max-height: 420px;
+      max-height: 440px;
       opacity: 1;
       margin-top: 1.15rem;
     }
@@ -832,9 +1121,7 @@
       cursor: pointer;
     }
 
-    /* ==========================================================================
-       9. SLIDE 4: PENUTUP CHICKEN MINI & PAPA KAZAN + BUNGA & KUE KODINGAN
-       ========================================================================== */
+    /* SLIDE 5: PENUTUP CHICKEN MINI & PAPA KAZAN + BUNGA & KUE KODINGAN */
     .closing-scrapbook-card {
       background: var(--paper-white);
       border: 3px solid var(--ink-dark);
@@ -950,9 +1237,7 @@
     .layer-mid { width: 215px; background: var(--pastel-blue); color: var(--ink-dark); }
     .layer-bot { width: 250px; background: var(--pastel-mint); color: var(--ink-dark); }
 
-    /* ==========================================================================
-       10. TOMBOL NAVIGASI NEXT -> NEXT
-       ========================================================================== */
+    /* TOMBOL NAVIGASI NEXT -> NEXT */
     .next-action-bar {
       display: flex;
       justify-content: center;
@@ -1062,6 +1347,7 @@
 <body>
 
   <!-- ASET AUDIO -->
+  <!-- Noted: telepon.mp3 adalah suara terseram yg pernahku dengar ditahun ini -->
   <audio id="audio-telepon" src="telepon.mp3" preload="auto" loop></audio>
   <audio id="audio-mubarok" src="mubarok.mp3" preload="auto" loop></audio>
 
@@ -1097,7 +1383,7 @@
   </section>
 
   <!-- ========================================================================
-       TAHAP 2: TELEPON KUNTILANAK (5 DETIK RAHASIA + R1.JPG)
+       TAHAP 2: TELEPON KUNTILANAK (5 DETIK + R1.JPG)
        ======================================================================== -->
   <section id="stage-call" class="call-stage hidden-stage" aria-label="Panggilan Suara Masuk">
     <img src="kuntilanak.jpg" alt="Foto penelepon" class="call-bg-photo">
@@ -1128,17 +1414,49 @@
   </section>
 
   <!-- ========================================================================
-       TAHAP 3: JUMPSCARE KILAT (JUMPSCARE.JPG + SUARA SERAM SISTEM HTML)
+       TAHAP 3: JUMPSCARE.JPG + SUARA TELEPON.MP3 (SUARA TERSERAM TAHUN INI)
        ======================================================================== -->
   <section id="stage-jumpscare" class="jumpscare-stage hidden-stage" aria-label="Kejutan">
     <img src="jumpscare.jpg" alt="Jumpscare">
   </section>
 
   <!-- ========================================================================
+       TAHAP 3.5: PRANK.JPG + PECAHIN MINIMAL 16 BALON TERBANG (🎈)
+       ======================================================================== -->
+  <section id="stage-balloons" class="balloon-prank-stage hidden-stage" aria-label="Prank Pecahin 16 Balon">
+    <img src="prank.jpg" alt="" class="prank-bg-blur" aria-hidden="true">
+
+    <header class="balloon-hud-bar">
+      <p class="balloon-hud-title">🎈 Pecahin minimal 16 balon sesuai tanggal 16!</p>
+      <div id="balloon-counter-pill" class="balloon-counter-pill" aria-live="polite">
+        <span>🎈</span>
+        <span id="balloon-count-text">0 / 16</span>
+      </div>
+    </header>
+
+    <div class="prank-main-photo-wrap">
+      <img src="prank.jpg" alt="Prank Migi Ayu Lestari">
+    </div>
+
+    <!-- Arena Balon Terbang -->
+    <div id="balloon-arena" class="balloon-arena"></div>
+
+    <div class="balloon-bottom-action">
+      <button
+        type="button"
+        id="btn-finish-balloons"
+        class="btn-unlock-ultah hidden-stage"
+        onclick="finishBalloonPrank()"
+      >
+        🎉 Lanjut Buka Ucapan Ultah &raquo;
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
        TAHAP 4: DUNIA CERAH PASTEL SCRAPBOOK (ALUR NEXT -> NEXT)
        ======================================================================== -->
   <main id="stage-happy" class="happy-stage hidden-stage" aria-label="Halaman Ulang Tahun">
-    <!-- Top Bar dengan Rolling Slide Counter -->
     <div class="story-topbar">
       <span class="hbd-pill">🎂 Migi Ayu Lestari • 16 Desember</span>
       <div class="rolling-step-badge" aria-live="polite">
@@ -1149,9 +1467,10 @@
             <span>02</span>
             <span>03</span>
             <span>04</span>
+            <span>05</span>
           </span>
         </span>
-        <span>/ 04</span>
+        <span>/ 05</span>
       </div>
     </div>
 
@@ -1164,15 +1483,15 @@
               <span class="script-title-tag">Tentang Ayu (emak online gwej) yg anakmu tau</span>
 
               <p>
-                Ayu salah satu teman sekolah Indo yang masih awet sampai sekarang dulu nggak ada yang sangka ternyata bisa berteman sampai detik ini sampai semuanya harap dari awal-awal gue belajar bahasa Rusia impression dan kita dipertemukan oleh waktu
+                Ayu salah satu teman scholarindk yang masih awet sampai sekarang dulu nggak ada yang sangka ternyata bisa berteman sampai detik ini ekspetasi dari awal-awal gue belajar bahasa Rusia gwe kira kamuu tante tante tauuu
               </p>
 
               <p>
-                asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya kayak tante-tante dan gua nggak expect ternyata ini anak SMA....😁 Asli gada yg sangka skrg jadi emak online gwe
+                asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya kayak tante-tante dan gua nggak expect ternyata ini anak SMA....😁 Asli gada yg sangka skrg jadi emak online gwe 
               </p>
 
               <div class="script-quote">
-                "The best my world of tempat curhat pokok naaa maaa❤️‍🩹❤️‍🩹 , candaan absurd yg tiada abisnya semuanya nyambung sekali wok dgn tujuan yg samaa mau study ke Russia gitu yaa semangat dehh pokoknya mahh"
+                "The best my world of tempat curhat pokok naaa maaa❤️‍🩹❤️‍🩹 , candaan absurd yg tiada abisnya semuanya nyambung sekali wok dgn tujuan yg samaa mau study ke Russia gitu yaa semangat dehh pokoknya mahh Fauzan always support"
               </div>
             </article>
           </div>
@@ -1193,7 +1512,7 @@
           <span class="story-note-badge">📸 First Meet • Rusdom</span>
           <p class="story-note-text">
             First meet<br>
-            In rusdom ehh ketemu kaka kaka yg tapi aku gengsi manggil kakak mending emak aja karena sifatnya emang beneran kaya bu mentriii makasihhh yaaa ibu mentrii😁
+            DI RUSDOM MASIH INGETT GAKKK?? AKU DULU KENAPA YAKK MALU MALU KUCING😹😹😹😹 KAYA GA NYANGKA AJA KETEMU EMAK ONLINE GWE YG DULU GWE KIRA ADALAH TANTE TANTE TERNYATA ANAK SMA (PELAJAR) YA SAMA LA AKU PELAJAR JUGAA YG NGEJAR STUDY KE RUSSIA SEMOGA KITA KETEMU DISANA YA!! PERTEMUAN PALING BERMAKNA TAHUN INI BTW❤️‍🩹.
           </p>
           <p class="story-note-sub">
             Maaf cuman bisa ngasih ini next year kasi know yaa abisnya mendadak sihh
@@ -1224,13 +1543,41 @@
       <div class="next-action-bar">
         <button type="button" class="btn-prev-step" onclick="goToSlide(1)">&laquo; Back</button>
         <button type="button" class="btn-next-step" onclick="goToSlide(3)">
+          Next 😆 &raquo;
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: TOP OF THE YEAR STICKER (STICKER-IBUKU.JPG) ==================== -->
+    <section id="slide-3" class="story-slide hidden-stage" aria-label="Bagian 3">
+      <div class="sticker-poster-board">
+        <div
+          id="poster-fit-frame"
+          class="poster-fit-frame"
+          onclick="togglePosterZoom()"
+          role="button"
+          tabindex="0"
+          aria-label="Poster Stiker Selamat Ulang Tahun Ibuku"
+        >
+          <img
+            src="sticker-ibuku.jpg"
+            alt="Selamat ulang tahun ibuku - Top of the year sticker wajib dipake"
+            class="poster-fit-img"
+          >
+        </div>
+        <span id="poster-zoom-hint" class="poster-zoom-hint">🔍 Klik gambar buat perbesar / perkecil</span>
+      </div>
+
+      <div class="next-action-bar">
+        <button type="button" class="btn-prev-step" onclick="goToSlide(2)">&laquo; Back</button>
+        <button type="button" class="btn-next-step" onclick="goToSlide(4)">
           Next 📚 &raquo;
         </button>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 3: TUKERAN BUKU & INTEGRASI DOCUMENT.JS ==================== -->
-    <section id="slide-3" class="story-slide hidden-stage" aria-label="Bagian 3">
+    <!-- ==================== SLIDE 4: TUKERAN BUKU & INTEGRASI DOCUMENT.JS ==================== -->
+    <section id="slide-4" class="story-slide hidden-stage" aria-label="Bagian 4">
       <div class="doc-integration-board">
         <header class="bio-header-card">
           <h2 class="bio-name">Migi Ayu Lestari</h2>
@@ -1261,21 +1608,18 @@
         <!-- 2. Tukeran Buku / Ngasih Buku -->
         <div class="form-block">
           <span class="form-block-title">
-            2. Gua kalau ngasih hadiah belum bisa ya tapi kalau tukeran buku okelah atau masalah ngasih buku ok 📚
+            2. HEYYY AKUNN YG DULU NYA REVIEW BUKU JADI AKUN RUSSIA WKWKWKWK!!!
           </span>
           <div class="pill-choice-row">
             <button type="button" class="btn-pill-option" id="btn-book-swap" onclick="selectBookOption('Tukeran Buku')">
               🔄 Tukeran Buku
-            </button>
-            <button type="button" class="btn-pill-option" id="btn-book-gift" onclick="selectBookOption('Ngasih Buku')">
-              🎁 Ngasih Buku
             </button>
           </div>
           <input
             type="text"
             id="input-book-title"
             class="scrap-input"
-            placeholder="Mau buku apa / genre apa? Tulis di sini..."
+            placeholder="Mau tukeran buku genre apa?? buku yg kemarin jadikan!!".."
           >
         </div>
 
@@ -1287,33 +1631,33 @@
           <textarea
             id="input-final-message"
             class="scrap-textarea"
-            placeholder="Tulis pesan terakhirmu di sini, nanti langsung masuk ke document.js..."
+            placeholder="Tulis pesan terakhirmu di sini, nanti langsung masuk ke hati anakmu.."
           ></textarea>
         </div>
 
         <button type="button" id="btn-save-docjs" class="btn-save-docjs" onclick="handleSaveToDocumentJS()">
-          💾 Simpan Jawaban ke document.js
+          💾 Simpan Jawaban mamah
         </button>
 
         <!-- Kotak Preview Hasil document.js -->
         <div id="docjs-preview-drawer" class="docjs-preview-drawer" aria-live="polite">
           <div id="docjs-code-output" class="docjs-code-box"></div>
           <button type="button" class="btn-download-js" onclick="downloadUpdatedDocumentJS()">
-            ⬇️ Download File document.js
+            ⬇️ Download jawaban mamah
           </button>
         </div>
       </div>
 
       <div class="next-action-bar">
-        <button type="button" class="btn-prev-step" onclick="goToSlide(2)">&laquo; Back</button>
-        <button type="button" class="btn-next-step" onclick="goToSlide(4)">
+        <button type="button" class="btn-prev-step" onclick="goToSlide(3)">&laquo; Back</button>
+        <button type="button" class="btn-next-step" onclick="goToSlide(5)">
           Next 🎂 &raquo;
         </button>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 4: PENUTUP CHICKEN MINI & PAPA KAZAN ==================== -->
-    <section id="slide-4" class="story-slide hidden-stage" aria-label="Bagian 4">
+    <!-- ==================== SLIDE 5: PENUTUP CHICKEN MINI & PAPA KAZAN ==================== -->
+    <section id="slide-5" class="story-slide hidden-stage" aria-label="Bagian 5">
       <article class="closing-scrapbook-card">
         <p class="closing-message-text">
           Terus jadi ibu yg baik yaaa❤️‍🩹, nanti jagain bisnis chicken mini lagi papa kazanku bawa aja ke kazan tapi transferan mah lancar ya😝 kan papa Kazan investor biggest chicken mini....MAKASIH EVEN 1 PERTEMUAN SANGAT BERARTI)))))))))))
@@ -1322,12 +1666,12 @@
 
       <div class="bottom-widgets-grid">
         <article class="widget-card">
-          <span class="widget-tag">r = sin(6θ)</span>
+          <span class="widget-tag">
           <canvas id="math-rose-canvas" width="200" height="200" aria-label="Bunga Matematika"></canvas>
         </article>
 
         <article class="widget-card">
-          <span class="widget-tag">cake.js</span>
+          <span class="widget-tag">cake.js hadiah kuu maaf yaaa cuman bisa kirim ini 😁</span>
           <div class="cake-stack">
             <button type="button" id="btn-candle" class="candle-trigger" aria-label="Tiup lilin">
               <span id="flame-icon" class="flame-icon"></span>
@@ -1341,7 +1685,7 @@
       </div>
 
       <div class="next-action-bar">
-        <button type="button" class="btn-prev-step" onclick="goToSlide(3)">&laquo; Back</button>
+        <button type="button" class="btn-prev-step" onclick="goToSlide(4)">&laquo; Back</button>
         <button type="button" class="btn-next-step" onclick="goToSlide(1)">
           Putar Ulang Kenangan 🔁
         </button>
@@ -1365,7 +1709,9 @@
       return audioCtx;
     }
 
-    // Efek suara Ting-Ting (Web Audio API independen, tidak mengganggu mubarok.mp3)
+    // ==========================================================================
+    // EFEK SUARA SISTEM HTML (WEB AUDIO API)
+    // ==========================================================================
     function playTingTing() {
       try {
         const ctx = getAudioContext();
@@ -1390,7 +1736,6 @@
       } catch (e) {}
     }
 
-    // Efek suara Attack Warning saat klik pembuka
     function playAttackWarning() {
       try {
         const ctx = getAudioContext();
@@ -1414,45 +1759,61 @@
       } catch (e) {}
     }
 
-    // Efek suara Jumpscare Seram Buatan Sistem HTML
-    function playHorrorJumpscare() {
+    // Efek suara balon meletus ("DOR!" tajam + thump tekanan udara)
+    function playBalloonPop() {
       try {
         const ctx = getAudioContext();
         const now = ctx.currentTime;
 
-        const subOsc = ctx.createOscillator();
-        const subGain = ctx.createGain();
-        subOsc.type = 'sawtooth';
-        subOsc.frequency.setValueAtTime(130, now);
-        subOsc.frequency.exponentialRampToValueAtTime(28, now + 1.3);
-        subGain.gain.setValueAtTime(0.45, now);
-        subGain.gain.exponentialRampToValueAtTime(0.001, now + 1.4);
-        subOsc.connect(subGain);
-        subGain.connect(ctx.destination);
-        subOsc.start(now);
-        subOsc.stop(now + 1.42);
+        // 1. Noise burst letusan karet balon
+        const bufferSize = Math.floor(ctx.sampleRate * 0.09);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+        }
 
-        [666, 943, 1410].forEach(freq => {
-          const screech = ctx.createOscillator();
-          const sGain = ctx.createGain();
-          screech.type = 'sawtooth';
-          screech.frequency.setValueAtTime(freq, now);
-          screech.frequency.linearRampToValueAtTime(freq * 1.35, now + 0.25);
-          screech.frequency.linearRampToValueAtTime(freq * 0.72, now + 1.2);
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
 
-          sGain.gain.setValueAtTime(0.16, now);
-          sGain.gain.exponentialRampToValueAtTime(0.001, now + 1.25);
-          screech.connect(sGain);
-          sGain.connect(ctx.destination);
-          screech.start(now);
-          screech.stop(now + 1.28);
-        });
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1450, now);
+        filter.Q.setValueAtTime(0.85, now);
+
+        const noiseGain = ctx.createGain();
+        noiseGain.gain.setValueAtTime(0.85, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+
+        noise.connect(filter);
+        filter.connect(noiseGain);
+        noiseGain.connect(ctx.destination);
+        noise.start(now);
+
+        // 2. Thump rendah letusan udara
+        const thumpOsc = ctx.createOscillator();
+        const thumpGain = ctx.createGain();
+        thumpOsc.type = 'triangle';
+        thumpOsc.frequency.setValueAtTime(290, now);
+        thumpOsc.frequency.exponentialRampToValueAtTime(42, now + 0.075);
+
+        thumpGain.gain.setValueAtTime(0.65, now);
+        thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+        thumpOsc.connect(thumpGain);
+        thumpGain.connect(ctx.destination);
+        thumpOsc.start(now);
+        thumpOsc.stop(now + 0.085);
       } catch (e) {}
     }
 
+    // ==========================================================================
+    // REFERENSI ELEMEN TAHAP PRANK -> BALON -> ULTAH
+    // ==========================================================================
     const stageIntro = document.getElementById('stage-intro');
     const stageCall = document.getElementById('stage-call');
     const stageJumpscare = document.getElementById('stage-jumpscare');
+    const stageBalloons = document.getElementById('stage-balloons');
     const stageHappy = document.getElementById('stage-happy');
 
     const btnStartPrank = document.getElementById('btn-start-prank');
@@ -1471,7 +1832,9 @@
         stageIntro.classList.add('hidden-stage');
         stageCall.classList.remove('hidden-stage');
 
+        // Mulai suara telepon.mp3 (suara terseram tahun ini)
         audioTelepon.currentTime = 0;
+        audioTelepon.volume = 0.85;
         audioTelepon.loop = true;
         audioTelepon.play().catch(() => {});
 
@@ -1504,34 +1867,179 @@
       showLockedCallPrank();
     }, { passive: false });
 
+    // Jumpscare.jpg + suara telepon.mp3 (volume maksimal!) -> lanjut ke prank.jpg + 16 balon
     function triggerJumpscareSequence() {
-      audioTelepon.pause();
-
       stageCall.classList.add('hidden-stage');
       stageJumpscare.classList.remove('hidden-stage');
-      playHorrorJumpscare();
+
+      // Pastikan telepon.mp3 terus berbunyi penuh saat jumpscare.jpg muncul
+      audioTelepon.volume = 1.0;
+      if (audioTelepon.paused) {
+        audioTelepon.currentTime = 0;
+        audioTelepon.play().catch(() => {});
+      }
 
       setTimeout(() => {
         stageJumpscare.classList.add('is-exiting');
         setTimeout(() => {
+          // Matikan suara seram telepon.mp3 setelah jumpscare selesai
+          audioTelepon.pause();
+          audioTelepon.currentTime = 0;
+
           stageJumpscare.classList.add('hidden-stage');
-          stageHappy.classList.remove('hidden-stage');
-
-          // Putar lagu mubarok.mp3 dengan volume seimbang agar efek ting-ting tetap jelas
-          audioMubarok.currentTime = 0;
-          audioMubarok.volume = 0.65;
-          audioMubarok.play().catch(() => {});
-
-          requestAnimationFrame(() => {
-            stageHappy.classList.add('is-entered');
-            playTingTing();
-          });
+          startBalloonPrankStage();
         }, 160);
-      }, 1650);
+      }, 1850);
     }
 
     // ==========================================================================
-    // NAVIGASI NEXT -> NEXT (4 SLIDE)
+    // TAHAP 3.5: PRANK.JPG + PECAHIN MINIMAL 16 BALON TERBANG (🎈)
+    // ==========================================================================
+    const TARGET_BALLOONS = 16;
+    let poppedBalloonsCount = 0;
+    let balloonSpawnInterval = null;
+
+    const balloonArena = document.getElementById('balloon-arena');
+    const balloonCountText = document.getElementById('balloon-count-text');
+    const balloonCounterPill = document.getElementById('balloon-counter-pill');
+    const btnFinishBalloons = document.getElementById('btn-finish-balloons');
+
+    function startBalloonPrankStage() {
+      stageBalloons.classList.remove('hidden-stage');
+
+      // Mulai lagu mubarok.mp3 dengan volume nyaman agar suara letusan balon terdengar jelas
+      audioMubarok.currentTime = 0;
+      audioMubarok.volume = 0.55;
+      audioMubarok.play().catch(() => {});
+
+      poppedBalloonsCount = 0;
+      balloonCountText.textContent = `0 / ${TARGET_BALLOONS}`;
+
+      // Langsung munculkan 6 balon pertama bertahap biar gak nunggu lama
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => spawnSingleBalloon(), i * 180);
+      }
+
+      balloonSpawnInterval = setInterval(() => {
+        if (balloonArena.children.length < 15) {
+          spawnSingleBalloon();
+        }
+      }, 360);
+    }
+
+    function spawnSingleBalloon() {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'flying-balloon';
+      btn.textContent = '🎈';
+      btn.setAttribute('aria-label', 'Pecahkan balon');
+
+      const leftPct = 6 + Math.random() * 82;
+      const hueDeg = Math.floor(Math.random() * 360);
+      const riseSec = (4.8 + Math.random() * 2.6).toFixed(2);
+      const swaySec = (1.6 + Math.random() * 1.1).toFixed(2);
+
+      btn.style.setProperty('--x', `${leftPct}%`);
+      btn.style.setProperty('--hue', `${hueDeg}deg`);
+      btn.style.setProperty('--rise-dur', `${riseSec}s`);
+      btn.style.setProperty('--sway-dur', `${swaySec}s`);
+
+      const handlePop = (e) => {
+        e.preventDefault();
+        if (btn.dataset.popped === '1') return;
+        btn.dataset.popped = '1';
+
+        const rect = btn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+
+        // 1. Efek suara balon meletus
+        playBalloonPop();
+
+        // 2. Efek visual partikel pecahan + tulisan DOR! 💥
+        spawnBalloonPopFX(cx, cy);
+
+        // 3. Animasi balon meletus lalu hilang
+        btn.classList.add('is-popped');
+        setTimeout(() => btn.remove(), 120);
+
+        // 4. Update counter & integrasi ke document.js
+        poppedBalloonsCount++;
+        balloonCountText.textContent = `${poppedBalloonsCount} / ${TARGET_BALLOONS}`;
+
+        balloonCounterPill.classList.remove('is-pulsing');
+        void balloonCounterPill.offsetWidth;
+        balloonCounterPill.classList.add('is-pulsing');
+
+        if (typeof window.catatBalonDipecahkan === 'function') {
+          window.catatBalonDipecahkan(poppedBalloonsCount);
+        }
+
+        // 5. Buka tombol lanjut begitu mencapai minimal 16 balon
+        if (poppedBalloonsCount === TARGET_BALLOONS) {
+          balloonCounterPill.classList.add('is-complete');
+          btnFinishBalloons.classList.remove('hidden-stage');
+          playTingTing();
+        }
+      };
+
+      btn.addEventListener('pointerdown', handlePop);
+      btn.addEventListener('click', handlePop);
+
+      btn.addEventListener('animationend', (ev) => {
+        if (ev.animationName === 'balloon-rise') {
+          btn.remove();
+        }
+      });
+
+      balloonArena.appendChild(btn);
+    }
+
+    function spawnBalloonPopFX(x, y) {
+      const popLabel = document.createElement('div');
+      popLabel.className = 'pop-burst-text';
+      popLabel.textContent = 'DOR! 💥';
+      popLabel.style.left = `${x}px`;
+      popLabel.style.top = `${y}px`;
+      document.body.appendChild(popLabel);
+      setTimeout(() => popLabel.remove(), 430);
+
+      const colors = ['var(--meme-pink)', 'var(--meme-lime)', 'var(--meme-yellow)', 'var(--pastel-blue)'];
+      for (let i = 0; i < 8; i++) {
+        const shard = document.createElement('span');
+        shard.className = 'pop-shard';
+        const angle = (Math.PI * 2 * i) / 8;
+        const dist = 36 + Math.random() * 28;
+        shard.style.left = `${x}px`;
+        shard.style.top = `${y}px`;
+        shard.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        shard.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+        shard.style.setProperty('--shard-color', colors[i % colors.length]);
+        document.body.appendChild(shard);
+        setTimeout(() => shard.remove(), 410);
+      }
+    }
+
+    function finishBalloonPrank() {
+      clearInterval(balloonSpawnInterval);
+      playTingTing();
+
+      stageBalloons.classList.add('is-exiting');
+      setTimeout(() => {
+        stageBalloons.classList.add('hidden-stage');
+        balloonArena.innerHTML = '';
+        stageHappy.classList.remove('hidden-stage');
+
+        audioMubarok.volume = 0.65;
+
+        requestAnimationFrame(() => {
+          stageHappy.classList.add('is-entered');
+        });
+      }, 210);
+    }
+
+    // ==========================================================================
+    // NAVIGASI NEXT -> NEXT (5 SLIDE)
     // ==========================================================================
     let currentSlide = 1;
     let wallTimers = [];
@@ -1556,7 +2064,11 @@
 
         if (targetNum === 2) {
           animateWallGalleryOneByOne();
-        } else if (targetNum === 4) {
+        } else if (targetNum === 3) {
+          if (typeof window.tandaiStickerDibuka === "function") {
+            window.tandaiStickerDibuka();
+          }
+        } else if (targetNum === 5) {
           renderMathRose();
         }
       }, 160);
@@ -1578,8 +2090,18 @@
       });
     }
 
+    function togglePosterZoom() {
+      playTingTing();
+      const frame = document.getElementById('poster-fit-frame');
+      const hint = document.getElementById('poster-zoom-hint');
+      const zoomed = frame.classList.toggle('is-zoomed');
+      hint.textContent = zoomed
+        ? '🔍 Klik gambar buat balikin ke ukuran pas layar'
+        : '🔍 Klik gambar buat perbesar / perkecil';
+    }
+
     // ==========================================================================
-    // FORM SLIDE 3 -> INTEGRASI KE DOCUMENT.JS
+    // FORM SLIDE 4 -> INTEGRASI KE DOCUMENT.JS
     // ==========================================================================
     let selectedYearValue = "Belum dikonfirmasi";
     let selectedBookOption = "Belum dipilih";
@@ -1625,7 +2147,8 @@
         tahunLahirAsli: finalYear,
         opsiHadiahBuku: selectedBookOption,
         catatanJudulBuku: bookTitle,
-        pesanTerakhir: finalMsg
+        pesanTerakhir: finalMsg,
+        jumlahBalonDipecahkan: poppedBalloonsCount
       };
 
       const savedResult = typeof window.simpanKeDocumentJS === "function"
@@ -1644,7 +2167,6 @@
       previewDrawer.classList.add('is-open');
     }
 
-    // Interaksi Lilin Kue Kodingan
     const btnCandle = document.getElementById('btn-candle');
     const flameIcon = document.getElementById('flame-icon');
 
@@ -1653,7 +2175,6 @@
       playTingTing();
     });
 
-    // Bunga Versi MTK / Ngodingan (Maurer Rose)
     function renderMathRose() {
       const canvas = document.getElementById('math-rose-canvas');
       const ctx = canvas.getContext('2d');
