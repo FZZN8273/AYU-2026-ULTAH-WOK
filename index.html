@@ -346,7 +346,7 @@
     }
 
     /* ==========================================================================
-       5. TAHAP 3: JUMPSCARE.JPG + SUARA TELEPON.MP3 (SUARA TERSERAM TAHUN INI)
+       5. TAHAP 3: JUMPSCARE.JPG + SUARA TELEPON.MP3
        ========================================================================== */
     .jumpscare-stage {
       position: fixed;
@@ -402,7 +402,6 @@
       transform: scale(1.04);
     }
 
-    /* Latar blur dari prank.jpg agar tetap penuh tanpa memotong wajah/objek */
     .prank-bg-blur {
       position: absolute;
       inset: -20px;
@@ -414,7 +413,6 @@
       pointer-events: none;
     }
 
-    /* Foto utama prank.jpg yang tajam dan muat utuh di tengah layar */
     .prank-main-photo-wrap {
       position: relative;
       z-index: 1;
@@ -539,7 +537,6 @@
       to { margin-left: 22px; transform: rotate(7deg); }
     }
 
-    /* Efek Pecahan Balon & Teks DOR! 💥 */
     .pop-burst-text {
       position: fixed;
       z-index: 15;
@@ -612,7 +609,7 @@
     }
 
     /* ==========================================================================
-       7. TAHAP 4: DUNIA CERAH PASTEL SCRAPBOOK & SISTEM NEXT -> NEXT (5 SLIDE)
+       7. TAHAP 4: DUNIA CERAH PASTEL SCRAPBOOK & SISTEM NEXT -> NEXT (6 SLIDE)
        ========================================================================== */
     .happy-stage {
       position: relative;
@@ -890,7 +887,61 @@
       color: var(--ink-muted);
     }
 
-    /* SLIDE 3: POSTER STIKER VERTIKAL (STICKER-IBUKU.JPG) — MUAT 100% UTUH */
+    /* ==========================================================================
+       SLIDE 3: VIDEO MP4 (VIDEO1.MP4 & VIDEO2.MP4)
+       ========================================================================== */
+    .video-gallery-board {
+      background: linear-gradient(135deg, var(--pastel-blue) 0%, var(--pastel-cream) 50%, var(--pastel-pink) 100%);
+      border: 3px solid var(--ink-dark);
+      box-shadow: 10px 10px 0 var(--ink-dark);
+      border-radius: 26px;
+      padding: 1.75rem 1.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.35rem;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .video-card {
+      background: var(--paper-white);
+      border: 3px solid var(--ink-dark);
+      box-shadow: 6px 6px 0 var(--pastel-mint);
+      border-radius: 18px;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .video-badge {
+      align-self: flex-start;
+      background: var(--pastel-butter);
+      border: 2px solid var(--ink-dark);
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    .scrap-video-player {
+      width: 100%;
+      max-height: 58dvh;
+      border-radius: 12px;
+      border: 2px solid var(--ink-dark);
+      background: #000;
+      display: block;
+    }
+
+    /* ==========================================================================
+       SLIDE 4: POSTER STIKER VERTIKAL (STICKER-IBUKU.JPG) — MUAT 100% UTUH
+       ========================================================================== */
     .sticker-poster-board {
       background: linear-gradient(135deg, var(--pastel-cream) 0%, var(--pastel-butter) 50%, var(--pastel-blue) 100%);
       border: 3px solid var(--ink-dark);
@@ -952,7 +1003,9 @@
       border-radius: 999px;
     }
 
-    /* SLIDE 4: BIODATA, TUKERAN BUKU & PESAN TERAKHIR -> DOCUMENT.JS */
+    /* ==========================================================================
+       SLIDE 5: TES KELAYAKAN EMAK, PERTANYAAN RUSIA/INTEREST, TUKERAN BUKU & PESAN
+       ========================================================================== */
     .doc-integration-board {
       background: var(--paper-white);
       border: 3px solid var(--ink-dark);
@@ -976,13 +1029,6 @@
       font-size: clamp(1.35rem, 3.5vw, 1.8rem);
       font-weight: 900;
       color: var(--ink-dark);
-    }
-
-    .bio-dob {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--ink-muted);
-      margin-top: 0.25rem;
     }
 
     .form-block {
@@ -1015,11 +1061,12 @@
       font-weight: 800;
       font-size: 0.9rem;
       cursor: pointer;
+      text-align: left;
       transition: transform 200ms var(--spring-bounce), background-color 160ms ease-out;
     }
 
     .btn-pill-option:hover {
-      transform: scale(1.04);
+      transform: scale(1.03);
       background: var(--pastel-butter);
     }
 
@@ -1028,18 +1075,32 @@
       box-shadow: 3px 3px 0 var(--ink-dark);
     }
 
-    .year-drawer {
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      margin-top: 0;
-      transition: max-height 240ms var(--ease-out-expo), opacity 200ms ease-out, margin-top 240ms var(--ease-out-expo);
+    /* Mini-Game Psikotes / Tes Kelayakan Emak */
+    .quiz-sub-question {
+      background: #fff;
+      border: 2px solid var(--ink-dark);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-top: 0.7rem;
     }
 
-    .year-drawer.is-open {
-      max-height: 90px;
-      opacity: 1;
-      margin-top: 0.75rem;
+    .quiz-q-label {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 0.55rem;
+      display: block;
+    }
+
+    .emak-result-card {
+      margin-top: 0.85rem;
+      background: linear-gradient(135deg, var(--pastel-butter), var(--pastel-mint));
+      border: 2.5px solid var(--ink-dark);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      font-weight: 900;
+      font-size: 0.94rem;
+      box-shadow: 4px 4px 0 var(--ink-dark);
+      animation: unlock-pop 260ms var(--spring-bounce) forwards;
     }
 
     .scrap-input, .scrap-textarea {
@@ -1092,7 +1153,7 @@
     }
 
     .docjs-preview-drawer.is-open {
-      max-height: 440px;
+      max-height: 480px;
       opacity: 1;
       margin-top: 1.15rem;
     }
@@ -1121,7 +1182,9 @@
       cursor: pointer;
     }
 
-    /* SLIDE 5: PENUTUP CHICKEN MINI & PAPA KAZAN + BUNGA & KUE KODINGAN */
+    /* ==========================================================================
+       SLIDE 6: PENUTUP CHICKEN MINI & PAPA KAZAN + BUNGA & KUE KODINGAN
+       ========================================================================== */
     .closing-scrapbook-card {
       background: var(--paper-white);
       border: 3px solid var(--ink-dark);
@@ -1347,7 +1410,6 @@
 <body>
 
   <!-- ASET AUDIO -->
-  <!-- Noted: telepon.mp3 adalah suara terseram yg pernahku dengar ditahun ini -->
   <audio id="audio-telepon" src="telepon.mp3" preload="auto" loop></audio>
   <audio id="audio-mubarok" src="mubarok.mp3" preload="auto" loop></audio>
 
@@ -1414,7 +1476,7 @@
   </section>
 
   <!-- ========================================================================
-       TAHAP 3: JUMPSCARE.JPG + SUARA TELEPON.MP3 (SUARA TERSERAM TAHUN INI)
+       TAHAP 3: JUMPSCARE.JPG + SUARA TELEPON.MP3
        ======================================================================== -->
   <section id="stage-jumpscare" class="jumpscare-stage hidden-stage" aria-label="Kejutan">
     <img src="jumpscare.jpg" alt="Jumpscare">
@@ -1438,7 +1500,6 @@
       <img src="prank.jpg" alt="Prank Migi Ayu Lestari">
     </div>
 
-    <!-- Arena Balon Terbang -->
     <div id="balloon-arena" class="balloon-arena"></div>
 
     <div class="balloon-bottom-action">
@@ -1468,9 +1529,10 @@
             <span>03</span>
             <span>04</span>
             <span>05</span>
+            <span>06</span>
           </span>
         </span>
-        <span>/ 05</span>
+        <span>/ 06</span>
       </div>
     </div>
 
@@ -1487,6 +1549,8 @@
 Ayu salah satu teman scholarindo yang masih awet sampai sekarang dulu nggak ada yang sangka ternyata bisa berteman sampai detik ini ekspetasi dari awal-awal gue belajar bahasa Rusia tuh kaya ni bahasa susah bngt eh ketemu ayuu yg jadi sumber semangt ku juga karena apa? Infoomu ituloh gerceppp bngt kalau ada event atau apa yg berbaur russia kita saling tuker info! dan kita dipertemukan oleh waktu
 asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya kayak tante-tante dan gua nggak expect ternyata ini anak SMA....😁 Asli gada yg sangka skrg jadi emak online gwe oh iyaa c днём рождения, mама! Semoga di umur 19 ini urusan pasca-sidang lancar jaya, makin jago bahasa Rusianya jugaa terus uangnyaa juga makin tambahh tabungannnya juga
  dan mimpinya tercapai satu persatu AAAAMINNNNNNNNNN YRBBBB......
+              </p>
+
               <div class="script-quote">
                 "The best my world of tempat curhat pokok naaa maaa❤️‍🩹❤️‍🩹 , candaan absurd yg tiada abisnya semuanya nyambung sekali wok dgn tujuan yg samaa mau study ke Russia gitu yaa semangat dehh pokoknya mahh Fauzan always support"
               </div>
@@ -1540,13 +1604,55 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
       <div class="next-action-bar">
         <button type="button" class="btn-prev-step" onclick="goToSlide(1)">&laquo; Back</button>
         <button type="button" class="btn-next-step" onclick="goToSlide(3)">
+          Next 🎬 &raquo;
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: VIDEO MP4 (VIDEO1.MP4 & VIDEO2.MP4) ==================== -->
+    <section id="slide-3" class="story-slide hidden-stage" aria-label="Bagian 3">
+      <div class="video-gallery-board">
+        <div class="video-grid">
+          <div class="video-card" id="video-card-1">
+            <span class="video-badge">🎬 Video #1</span>
+            <video
+              id="vid-player-1"
+              class="scrap-video-player"
+              controls
+              playsinline
+              preload="metadata"
+              onerror="document.getElementById('video-card-1').style.display='none'"
+            >
+              <source src="video1.mp4" type="video/mp4">
+            </video>
+          </div>
+
+          <div class="video-card" id="video-card-2">
+            <span class="video-badge">🎥 Video #2</span>
+            <video
+              id="vid-player-2"
+              class="scrap-video-player"
+              controls
+              playsinline
+              preload="metadata"
+              onerror="document.getElementById('video-card-2').style.display='none'"
+            >
+              <source src="video2.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <div class="next-action-bar">
+        <button type="button" class="btn-prev-step" onclick="goToSlide(2)">&laquo; Back</button>
+        <button type="button" class="btn-next-step" onclick="goToSlide(4)">
           Next 😆 &raquo;
         </button>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 3: TOP OF THE YEAR STICKER (STICKER-IBUKU.JPG) ==================== -->
-    <section id="slide-3" class="story-slide hidden-stage" aria-label="Bagian 3">
+    <!-- ==================== SLIDE 4: TOP OF THE YEAR STICKER (STICKER-IBUKU.JPG) ==================== -->
+    <section id="slide-4" class="story-slide hidden-stage" aria-label="Bagian 4">
       <div class="sticker-poster-board">
         <div
           id="poster-fit-frame"
@@ -1566,46 +1672,93 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
       </div>
 
       <div class="next-action-bar">
-        <button type="button" class="btn-prev-step" onclick="goToSlide(2)">&laquo; Back</button>
-        <button type="button" class="btn-next-step" onclick="goToSlide(4)">
+        <button type="button" class="btn-prev-step" onclick="goToSlide(3)">&laquo; Back</button>
+        <button type="button" class="btn-next-step" onclick="goToSlide(5)">
           Next 📚 &raquo;
         </button>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 4: TUKERAN BUKU & INTEGRASI DOCUMENT.JS ==================== -->
-    <section id="slide-4" class="story-slide hidden-stage" aria-label="Bagian 4">
+    <!-- ==================== SLIDE 5: TES KELAYAKAN EMAK, RUSIA/INTEREST, TUKERAN BUKU & PESAN ==================== -->
+    <section id="slide-5" class="story-slide hidden-stage" aria-label="Bagian 5">
       <div class="doc-integration-board">
         <header class="bio-header-card">
           <h2 class="bio-name">Migi Ayu Lestari</h2>
-          <p class="bio-dob">16 Desember 2008 (keknya) — tahunnya gw masih nebak jir _-</p>
         </header>
 
-        <!-- 1. Konfirmasi Tahun Lahir -->
+        <!-- 1. Pertanyaan Random Rusia / Interest -->
         <div class="form-block">
-          <span class="form-block-title">1. Bener gak tuh 16 Desember 2008?</span>
+          <span class="form-block-title">1. Pertanyaan Random Rusia &amp; Interest 🇷🇺✨</span>
           <div class="pill-choice-row">
-            <button type="button" class="btn-pill-option" id="btn-year-2008" onclick="selectYearOption('2008 (Bener tebakanmu!)')">
-              ✅ Bener 2008
+            <button type="button" class="btn-pill-option russia-opt" onclick="selectRussiaInterest(this, 'Nyasar di Kazan langsung nyari beruang diajak ngobrol bahasa Rusia 🐻')">
+              🐻 Nyasar di Kazan ngobrol sama beruang
             </button>
-            <button type="button" class="btn-pill-option" id="btn-year-other" onclick="openCustomYearDrawer()">
-              ✏️ Salah, tahun aslinya...
+            <button type="button" class="btn-pill-option russia-opt" onclick="selectRussiaInterest(this, 'Buka cabang Chicken Mini + nunggu transferan Papa Kazan 🍗')">
+              🍗 Ekspansi Chicken Mini di Rusia
+            </button>
+            <button type="button" class="btn-pill-option russia-opt" onclick="selectRussiaInterest(this, 'Nongkrong di perpus Rusia sambil sok ngerti sastra Tolstoy 📚')">
+              📚 Sok ngerti sastra di perpus Rusia
+            </button>
+            <button type="button" class="btn-pill-option russia-opt" onclick="selectRussiaInterest(this, 'Hunting beasiswa & event Rusia gercep 24/7 ⚡')">
+              ⚡ Hunting info &amp; beasiswa Rusia
             </button>
           </div>
-          <div id="custom-year-drawer" class="year-drawer">
-            <input
-              type="text"
-              id="input-custom-year"
-              class="scrap-input"
-              placeholder="Tulis tahun lahir aslimu di sini..."
-            >
-          </div>
+          <input
+            type="text"
+            id="input-russia-interest"
+            class="scrap-input"
+            placeholder="Atau tulis hal random tentang Rusia / interest lu sekarang..."
+          >
         </div>
 
-        <!-- 2. Tukeran Buku / Ngasih Buku -->
+        <!-- 2. Tes Psikotes / Tes Kelayakan Emak Online & Bu Menteri -->
+        <div class="form-block">
+          <span class="form-block-title">2. Mini-Game: Tes Psikotes &amp; Kelayakan Emak Online 🧠🏆</span>
+
+          <div class="quiz-sub-question">
+            <span class="quiz-q-label">Soal A: Anak online lu nge-chat random jam 2 pagi cuma ngirim stiker "IEUUU". Reaksi lu?</span>
+            <div class="pill-choice-row">
+              <button type="button" class="btn-pill-option q1-opt" onclick="answerEmakQuiz(1, this, 35, 'Dengerin sambil ngasih wejangan Bu Menteri')">
+                👩‍💼 Dengerin + kasih wejangan Bu Menteri
+              </button>
+              <button type="button" class="btn-pill-option q1-opt" onclick="answerEmakQuiz(1, this, 30, 'Bales stiker My honest reaction dulu')">
+                😐 Bales stiker "My honest reaction" dulu
+              </button>
+              <button type="button" class="btn-pill-option q1-opt" onclick="answerEmakQuiz(1, this, 20, 'Suruh tidur besok pagi baru dibahas')">
+                😴 Suruh tidur, besok baru dibahas
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz-sub-question">
+            <span class="quiz-q-label">Soal B: Kalau disuruh milih 1 bekal wajib sebelum terbang ke Rusia, pilih mana?</span>
+            <div class="pill-choice-row">
+              <button type="button" class="btn-pill-option q2-opt" onclick="answerEmakQuiz(2, this, 35, 'Kamus bahasa Rusia + stok buku bacaan')">
+                📖 Kamus Rusia + stok buku bacaan
+              </button>
+              <button type="button" class="btn-pill-option q2-opt" onclick="answerEmakQuiz(2, this, 35, 'Resep rahasia Chicken Mini + kartu ATM Papa Kazan')">
+                💳 Resep Chicken Mini + ATM Papa Kazan
+              </button>
+              <button type="button" class="btn-pill-option q2-opt" onclick="answerEmakQuiz(2, this, 30, 'Jaket tebel anti badai salju Siberia')">
+                🧥 Jaket tebel anti badai salju
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz-sub-question">
+            <span class="quiz-q-label">Soal C: Klik tombol cek refleks di bawah buat ngeluarin sertifikat kelayakan!</span>
+            <button type="button" id="btn-cek-kelayakan" class="btn-pill-option" onclick="hitungKelayakanEmak()">
+              🎯 Cek Hasil Kelayakan Emak Sekarang!
+            </button>
+          </div>
+
+          <div id="emak-result-box" class="emak-result-card hidden-stage" aria-live="polite"></div>
+        </div>
+
+        <!-- 3. Tukeran Buku (TEKS ASLI TIDAK DIUBAH) -->
         <div class="form-block">
           <span class="form-block-title">
-            2. HEYYY AKUNN YG DULU NYA REVIEW BUKU JADI AKUN RUSSIA WKWKWKWK!!!
+            3. HEYYY AKUNN YG DULU NYA REVIEW BUKU JADI AKUN RUSSIA WKWKWKWK!!!
           </span>
           <div class="pill-choice-row">
             <button type="button" class="btn-pill-option" id="btn-book-swap" onclick="selectBookOption('Tukeran Buku')">
@@ -1616,14 +1769,14 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
             type="text"
             id="input-book-title"
             class="scrap-input"
-            placeholder="Mau tukeran buku genre apa?? buku yg kemarin jadikan!!".."
+            placeholder='Mau tukeran buku genre apa?? buku yg kemarin jadikan!!"..'
           >
         </div>
 
-        <!-- 3. Diterakhir ada pesan apa? -->
+        <!-- 4. Diterakhir ada pesan apa? (TEKS ASLI TIDAK DIUBAH) -->
         <div class="form-block">
           <label for="input-final-message" class="form-block-title">
-            3. Diterakhir ada pesan apa?
+            4. Diterakhir ada pesan apa?
           </label>
           <textarea
             id="input-final-message"
@@ -1646,15 +1799,15 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
       </div>
 
       <div class="next-action-bar">
-        <button type="button" class="btn-prev-step" onclick="goToSlide(3)">&laquo; Back</button>
-        <button type="button" class="btn-next-step" onclick="goToSlide(5)">
+        <button type="button" class="btn-prev-step" onclick="goToSlide(4)">&laquo; Back</button>
+        <button type="button" class="btn-next-step" onclick="goToSlide(6)">
           Next 🎂 &raquo;
         </button>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 5: PENUTUP CHICKEN MINI & PAPA KAZAN ==================== -->
-    <section id="slide-5" class="story-slide hidden-stage" aria-label="Bagian 5">
+    <!-- ==================== SLIDE 6: PENUTUP CHICKEN MINI & PAPA KAZAN ==================== -->
+    <section id="slide-6" class="story-slide hidden-stage" aria-label="Bagian 6">
       <article class="closing-scrapbook-card">
         <p class="closing-message-text">
           Terus jadi ibu yg baik yaaa❤️‍🩹, nanti jagain bisnis chicken mini lagi papa kazanku bawa aja ke kazan tapi transferan mah lancar ya😝 kan papa Kazan investor biggest chicken mini....MAKASIH EVEN 1 PERTEMUAN SANGAT BERARTI)))))))))))
@@ -1663,7 +1816,7 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
 
       <div class="bottom-widgets-grid">
         <article class="widget-card">
-          <span class="widget-tag">
+          <span class="widget-tag">r = sin(6θ)</span>
           <canvas id="math-rose-canvas" width="200" height="200" aria-label="Bunga Matematika"></canvas>
         </article>
 
@@ -1682,7 +1835,7 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
       </div>
 
       <div class="next-action-bar">
-        <button type="button" class="btn-prev-step" onclick="goToSlide(4)">&laquo; Back</button>
+        <button type="button" class="btn-prev-step" onclick="goToSlide(5)">&laquo; Back</button>
         <button type="button" class="btn-next-step" onclick="goToSlide(1)">
           Putar Ulang Kenangan 🔁
         </button>
@@ -1706,9 +1859,6 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
       return audioCtx;
     }
 
-    // ==========================================================================
-    // EFEK SUARA SISTEM HTML (WEB AUDIO API)
-    // ==========================================================================
     function playTingTing() {
       try {
         const ctx = getAudioContext();
@@ -1756,13 +1906,11 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
       } catch (e) {}
     }
 
-    // Efek suara balon meletus ("DOR!" tajam + thump tekanan udara)
     function playBalloonPop() {
       try {
         const ctx = getAudioContext();
         const now = ctx.currentTime;
 
-        // 1. Noise burst letusan karet balon
         const bufferSize = Math.floor(ctx.sampleRate * 0.09);
         const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
         const data = noiseBuffer.getChannelData(0);
@@ -1787,7 +1935,6 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
         noiseGain.connect(ctx.destination);
         noise.start(now);
 
-        // 2. Thump rendah letusan udara
         const thumpOsc = ctx.createOscillator();
         const thumpGain = ctx.createGain();
         thumpOsc.type = 'triangle';
@@ -1805,7 +1952,7 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
     }
 
     // ==========================================================================
-    // REFERENSI ELEMEN TAHAP PRANK -> BALON -> ULTAH
+    // TAHAP PRANK -> BALON -> ULTAH
     // ==========================================================================
     const stageIntro = document.getElementById('stage-intro');
     const stageCall = document.getElementById('stage-call');
@@ -1829,7 +1976,6 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
         stageIntro.classList.add('hidden-stage');
         stageCall.classList.remove('hidden-stage');
 
-        // Mulai suara telepon.mp3 (suara terseram tahun ini)
         audioTelepon.currentTime = 0;
         audioTelepon.volume = 0.85;
         audioTelepon.loop = true;
@@ -1864,12 +2010,10 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
       showLockedCallPrank();
     }, { passive: false });
 
-    // Jumpscare.jpg + suara telepon.mp3 (volume maksimal!) -> lanjut ke prank.jpg + 16 balon
     function triggerJumpscareSequence() {
       stageCall.classList.add('hidden-stage');
       stageJumpscare.classList.remove('hidden-stage');
 
-      // Pastikan telepon.mp3 terus berbunyi penuh saat jumpscare.jpg muncul
       audioTelepon.volume = 1.0;
       if (audioTelepon.paused) {
         audioTelepon.currentTime = 0;
@@ -1879,7 +2023,6 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
       setTimeout(() => {
         stageJumpscare.classList.add('is-exiting');
         setTimeout(() => {
-          // Matikan suara seram telepon.mp3 setelah jumpscare selesai
           audioTelepon.pause();
           audioTelepon.currentTime = 0;
 
@@ -1904,7 +2047,6 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
     function startBalloonPrankStage() {
       stageBalloons.classList.remove('hidden-stage');
 
-      // Mulai lagu mubarok.mp3 dengan volume nyaman agar suara letusan balon terdengar jelas
       audioMubarok.currentTime = 0;
       audioMubarok.volume = 0.55;
       audioMubarok.play().catch(() => {});
@@ -1912,7 +2054,6 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
       poppedBalloonsCount = 0;
       balloonCountText.textContent = `0 / ${TARGET_BALLOONS}`;
 
-      // Langsung munculkan 6 balon pertama bertahap biar gak nunggu lama
       for (let i = 0; i < 6; i++) {
         setTimeout(() => spawnSingleBalloon(), i * 180);
       }
@@ -1950,17 +2091,12 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
 
-        // 1. Efek suara balon meletus
         playBalloonPop();
-
-        // 2. Efek visual partikel pecahan + tulisan DOR! 💥
         spawnBalloonPopFX(cx, cy);
 
-        // 3. Animasi balon meletus lalu hilang
         btn.classList.add('is-popped');
         setTimeout(() => btn.remove(), 120);
 
-        // 4. Update counter & integrasi ke document.js
         poppedBalloonsCount++;
         balloonCountText.textContent = `${poppedBalloonsCount} / ${TARGET_BALLOONS}`;
 
@@ -1972,7 +2108,6 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
           window.catatBalonDipecahkan(poppedBalloonsCount);
         }
 
-        // 5. Buka tombol lanjut begitu mencapai minimal 16 balon
         if (poppedBalloonsCount === TARGET_BALLOONS) {
           balloonCounterPill.classList.add('is-complete');
           btnFinishBalloons.classList.remove('hidden-stage');
@@ -2036,7 +2171,36 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
     }
 
     // ==========================================================================
-    // NAVIGASI NEXT -> NEXT (5 SLIDE)
+    // KONTROL VIDEO MP4 (AUTO-PAUSE LAGU MUBAROK SAAT VIDEO DIPUTAR)
+    // ==========================================================================
+    const vid1 = document.getElementById('vid-player-1');
+    const vid2 = document.getElementById('vid-player-2');
+
+    function pauseAllVideos() {
+      [vid1, vid2].forEach(v => {
+        if (v && !v.paused) v.pause();
+      });
+    }
+
+    [vid1, vid2].forEach((vid, index) => {
+      if (!vid) return;
+      vid.addEventListener('play', () => {
+        audioMubarok.pause();
+        const other = index === 0 ? vid2 : vid1;
+        if (other && !other.paused) other.pause();
+      });
+      vid.addEventListener('pause', () => {
+        if (vid1.paused && vid2.paused) {
+          audioMubarok.play().catch(() => {});
+        }
+      });
+      vid.addEventListener('ended', () => {
+        audioMubarok.play().catch(() => {});
+      });
+    });
+
+    // ==========================================================================
+    // NAVIGASI NEXT -> NEXT (6 SLIDE)
     // ==========================================================================
     let currentSlide = 1;
     let wallTimers = [];
@@ -2044,6 +2208,10 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
     function goToSlide(targetNum) {
       if (targetNum === currentSlide) return;
       playTingTing();
+
+      if (currentSlide === 3) {
+        pauseAllVideos();
+      }
 
       const oldEl = document.getElementById(`slide-${currentSlide}`);
       const newEl = document.getElementById(`slide-${targetNum}`);
@@ -2061,11 +2229,11 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
 
         if (targetNum === 2) {
           animateWallGalleryOneByOne();
-        } else if (targetNum === 3) {
+        } else if (targetNum === 4) {
           if (typeof window.tandaiStickerDibuka === "function") {
             window.tandaiStickerDibuka();
           }
-        } else if (targetNum === 5) {
+        } else if (targetNum === 6) {
           renderMathRose();
         }
       }, 160);
@@ -2098,50 +2266,74 @@ asli gua tahu dulu tuh kayak Tante Tante suaranya tapi dibalik itu yang suaranya
     }
 
     // ==========================================================================
-    // FORM SLIDE 4 -> INTEGRASI KE DOCUMENT.JS
+    // FORM SLIDE 5: RUSIA/INTEREST + TES PSIKOTES KELAYAKAN EMAK + BUKU -> DOCUMENT.JS
     // ==========================================================================
-    let selectedYearValue = "Belum dikonfirmasi";
+    let selectedRussiaPreset = "";
+    let quizScoreQ1 = 0;
+    let quizScoreQ2 = 0;
+    let quizAnsQ1 = "";
+    let quizAnsQ2 = "";
+    let kelayakanEmakSummary = "Belum dicek";
     let selectedBookOption = "Belum dipilih";
 
-    function selectYearOption(val) {
+    function selectRussiaInterest(btnEl, label) {
       playTingTing();
-      selectedYearValue = val;
-      document.getElementById('btn-year-2008').classList.add('is-selected');
-      document.getElementById('btn-year-other').classList.remove('is-selected');
-      document.getElementById('custom-year-drawer').classList.remove('is-open');
+      selectedRussiaPreset = label;
+      document.querySelectorAll('.russia-opt').forEach(b => b.classList.remove('is-selected'));
+      btnEl.classList.add('is-selected');
     }
 
-    function openCustomYearDrawer() {
+    function answerEmakQuiz(qNum, btnEl, pts, label) {
       playTingTing();
-      selectedYearValue = "CUSTOM";
-      document.getElementById('btn-year-other').classList.add('is-selected');
-      document.getElementById('btn-year-2008').classList.remove('is-selected');
-      document.getElementById('custom-year-drawer').classList.add('is-open');
-      document.getElementById('input-custom-year').focus();
+      if (qNum === 1) {
+        quizScoreQ1 = pts;
+        quizAnsQ1 = label;
+        document.querySelectorAll('.q1-opt').forEach(b => b.classList.remove('is-selected'));
+      } else {
+        quizScoreQ2 = pts;
+        quizAnsQ2 = label;
+        document.querySelectorAll('.q2-opt').forEach(b => b.classList.remove('is-selected'));
+      }
+      btnEl.classList.add('is-selected');
+    }
+
+    function hitungKelayakanEmak() {
+      playTingTing();
+      const btnCheck = document.getElementById('btn-cek-kelayakan');
+      btnCheck.classList.add('is-selected');
+
+      const totalSkor = 30 + quizScoreQ1 + quizScoreQ2;
+      let predikat = "100% SAH JADI EMAK ONLINE & BU MENTERI KAZAN 👑🇷🇺";
+      if (totalSkor < 85) {
+        predikat = `${totalSkor}% LAYAK JADI EMAK ONLINE (Tinggal nunggu transferan Papa Kazan) ✨`;
+      }
+
+      kelayakanEmakSummary = `${predikat} | Reaksi: ${quizAnsQ1 || '-'} | Bekal Rusia: ${quizAnsQ2 || '-'}`;
+
+      const resultBox = document.getElementById('emak-result-box');
+      resultBox.textContent = `🏆 HASIL PSIKOTES: ${predikat}`;
+      resultBox.classList.remove('hidden-stage');
     }
 
     function selectBookOption(opt) {
       playTingTing();
       selectedBookOption = opt;
       document.getElementById('btn-book-swap').classList.toggle('is-selected', opt === 'Tukeran Buku');
-      document.getElementById('btn-book-gift').classList.toggle('is-selected', opt === 'Ngasih Buku');
     }
 
     function handleSaveToDocumentJS() {
       playTingTing();
 
-      const customYearInput = document.getElementById('input-custom-year').value.trim();
-      const finalYear = selectedYearValue === "CUSTOM"
-        ? (customYearInput || "Belum diisi")
-        : selectedYearValue;
+      const customRussiaText = document.getElementById('input-russia-interest').value.trim();
+      const finalRussiaInterest = [selectedRussiaPreset, customRussiaText].filter(Boolean).join(" — ") || "Belum diisi";
 
       const bookTitle = document.getElementById('input-book-title').value.trim() || "-";
       const finalMsg = document.getElementById('input-final-message').value.trim() || "Tidak ada pesan tambahan";
 
       const payload = {
         namaLengkap: "Migi Ayu Lestari",
-        tebakanTanggalLahir: "16 Desember 2008 (keknya)",
-        tahunLahirAsli: finalYear,
+        pertanyaanRusiaDanInterest: finalRussiaInterest,
+        tesKelayakanEmakOnline: kelayakanEmakSummary,
         opsiHadiahBuku: selectedBookOption,
         catatanJudulBuku: bookTitle,
         pesanTerakhir: finalMsg,
