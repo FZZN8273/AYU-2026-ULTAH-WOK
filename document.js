@@ -1,11 +1,9 @@
 /**
- * document.js (Versi Terbaru)
- * Penyimpanan & Integrasi Jawaban Migi Ayu Lestari
+ * document.js (Full Version - Terintegrasi dengan Prank Balon 16 & Form Ayu)
  */
 
-const STORAGE_KEY_AYU = "migi_ayu_lestari_birthday_doc_v2";
+const STORAGE_KEY_AYU = "migi_ayu_lestari_birthday_doc_v3";
 
-// Struktur data awal sebelum diisi oleh Ayu
 const initialDocumentData = {
   namaLengkap: "Migi Ayu Lestari",
   tebakanTanggalLahir: "16 Desember 2008 (keknya)",
@@ -13,11 +11,11 @@ const initialDocumentData = {
   opsiHadiahBuku: "Belum dipilih",
   catatanJudulBuku: "-",
   pesanTerakhir: "Belum diisi",
+  jumlahBalonDipecahkan: 0,
   statusBukaStickerTopOfTheYear: false,
   waktuSubmit: null
 };
 
-// Muat data tersimpan dari browser jika sudah pernah diisi
 function loadDocumentData() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY_AYU);
@@ -30,12 +28,15 @@ function loadDocumentData() {
   return { ...initialDocumentData };
 }
 
-// Variabel global utama yang bisa kamu cek kapan saja
 window.ayuDocumentData = loadDocumentData();
 
-/**
- * Mencatat saat Ayu membuka slide stiker "Selamat ulang tahun ibuku"
- */
+window.catatBalonDipecahkan = function (total) {
+  window.ayuDocumentData.jumlahBalonDipecahkan = total;
+  try {
+    localStorage.setItem(STORAGE_KEY_AYU, JSON.stringify(window.ayuDocumentData));
+  } catch (err) {}
+};
+
 window.tandaiStickerDibuka = function () {
   window.ayuDocumentData.statusBukaStickerTopOfTheYear = true;
   try {
@@ -43,9 +44,6 @@ window.tandaiStickerDibuka = function () {
   } catch (err) {}
 };
 
-/**
- * Fungsi integrasi untuk menyimpan jawaban form dari index.html ke document.js
- */
 window.simpanKeDocumentJS = function (dataBaru) {
   window.ayuDocumentData = {
     ...window.ayuDocumentData,
@@ -62,24 +60,17 @@ window.simpanKeDocumentJS = function (dataBaru) {
     console.warn("Gagal menyimpan ke localStorage:", err);
   }
 
-  // Tampilkan otomatis di Console browser (F12 -> Console)
   console.log("=== DATA TERBARU DOCUMENT.JS (MIGI AYU LESTARI) ===");
   console.table(window.ayuDocumentData);
 
   return window.ayuDocumentData;
 };
 
-/**
- * Fungsi cek cepat lewat Console browser: ketik cekDocumentJS()
- */
 window.cekDocumentJS = function () {
   console.log("Isi document.js terbaru:", window.ayuDocumentData);
   return window.ayuDocumentData;
 };
 
-/**
- * Unduh file document.js baru yang sudah berisi jawaban asli Ayu
- */
 window.downloadUpdatedDocumentJS = function () {
   const fileContent = `// Data Jawaban Migi Ayu Lestari (Terintegrasi Otomatis)
 const ayuDocumentData = ${JSON.stringify(window.ayuDocumentData, null, 2)};
